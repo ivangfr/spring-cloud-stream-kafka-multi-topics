@@ -21,7 +21,7 @@ In this example, we use the [`Spring Cloud Stream`](https://docs.spring.io/sprin
 
 ## Running applications using Maven
 
-> **Note**: you must have the `docker-compose.yml` services up and running, as explained in the main [README](https://github.com/ivangfr/spring-cloud-stream-kafka-multi-topics#start-environment)  
+> **Note**: you must have the `compose.yaml` services up and running, as explained in the main [README](https://github.com/ivangfr/spring-cloud-stream-kafka-multi-topics#start-environment)  
 
 - **producer-cloud-stream**
 
@@ -64,7 +64,7 @@ In this example, we use the [`Spring Cloud Stream`](https://docs.spring.io/sprin
 
 - ### Starting application's Docker container
 
-  > **Note**: you must have the `docker-compose.yml` services up and running, as explained in the main [README](https://github.com/ivangfr/spring-cloud-stream-kafka-multi-topics#start-environment)
+  > **Note**: you must have the `compose.yaml` services up and running, as explained in the main [README](https://github.com/ivangfr/spring-cloud-stream-kafka-multi-topics#start-environment)
 
   - **producer-kafka**
 
