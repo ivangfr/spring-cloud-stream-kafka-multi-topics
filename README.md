@@ -23,7 +23,73 @@ On [ivangfr.github.io](https://ivangfr.github.io), I have compiled my Proof-of-C
 ## Examples
 
 - ### [spring-kafka](https://github.com/ivangfr/spring-cloud-stream-kafka-multi-topics/tree/master/spring-kafka#spring-cloud-stream-kafka-multi-topics)
+
+  ```mermaid
+  flowchart LR
+      subgraph users ["Users"]
+          HTTP["REST Clients"]
+      end
+
+      subgraph producer ["producer-kafka\n(Spring Boot)"]
+          RestCtrl["NewsController / AlertController\n/api/news, /api/alerts"]
+          KafkaTemplate["KafkaTemplate"]
+      end
+
+      subgraph kafka ["Kafka"]
+          Broker["Kafka Broker\nkafka:9092 / localhost:29092"]
+          NewsTopic["spring.kafka.news\nTopic"]
+          AlertTopic["spring.kafka.alert\nTopic"]
+      end
+
+      subgraph consumer ["consumer-kafka\n(Spring Boot)"]
+          NewsListener["@KafkaListener\nnewsConsumerGroup"]
+          AlertListener["@KafkaListener\nalertConsumerGroup"]
+      end
+
+      HTTP -->|"POST /api/news\nPOST /api/alerts"| RestCtrl
+      RestCtrl -->|"sends news"| KafkaTemplate
+      RestCtrl -->|"sends alert"| KafkaTemplate
+      KafkaTemplate -->|"publishes to news-topic"| Broker
+      KafkaTemplate -->|"publishes to alert-topic"| Broker
+      Broker -->|"hosts"| NewsTopic
+      Broker -->|"hosts"| AlertTopic
+      NewsTopic -->|"delivers messages"| NewsListener
+      AlertTopic -->|"delivers messages"| AlertListener
+  ```
+
 - ### [spring-cloud-stream](https://github.com/ivangfr/spring-cloud-stream-kafka-multi-topics/tree/master/spring-cloud-stream#spring-cloud-stream-kafka-multi-topics)
+
+  ```mermaid
+  flowchart LR
+      subgraph users ["Users"]
+          HTTP["REST Clients"]
+      end
+
+      subgraph producer ["producer-cloud-stream\n(Spring Boot)"]
+          RestCtrl["NewsController / AlertController\n/api/news, /api/alerts"]
+          StreamBridge["StreamBridge\nnews-out-0, alert-out-0"]
+      end
+
+      subgraph kafka ["Kafka"]
+          Broker["Kafka Broker\nkafka:9092 / localhost:29092"]
+          NewsTopic["spring.cloud.stream.news\nTopic"]
+          AlertTopic["spring.cloud.stream.alert\nTopic"]
+      end
+
+      subgraph consumer ["consumer-cloud-stream\n(Spring Boot)"]
+          NewsFunction["news()\nnews-in-0 / newsConsumerGroup"]
+          AlertFunction["alert()\nalert-in-0 / alertConsumerGroup"]
+      end
+
+      HTTP -->|"POST /api/news\nPOST /api/alerts"| RestCtrl
+      RestCtrl -->|"sends news"| StreamBridge
+      RestCtrl -->|"sends alert"| StreamBridge
+      StreamBridge -->|"publishes via Kafka Binder"| Broker
+      Broker -->|"hosts"| NewsTopic
+      Broker -->|"hosts"| AlertTopic
+      NewsTopic -->|"delivers messages"| NewsFunction
+      AlertTopic -->|"delivers messages"| AlertFunction
+  ```
 
 ## Prerequisites
 
@@ -37,7 +103,7 @@ On [ivangfr.github.io](https://ivangfr.github.io), I have compiled my Proof-of-C
   docker compose up -d
   ```
 
-- Wait for Docker containers to be up and running. To check it, run:
+- Wait for Docker containers to be up and running. To check, run:
   ```bash
   docker ps -a
   ```
@@ -55,7 +121,7 @@ On [ivangfr.github.io](https://ivangfr.github.io), I have compiled my Proof-of-C
 
 ## Shutdown
 
-To stop and remove Compose containers, network and volumes, in a terminal, navigate to the `spring-cloud-stream-kafka-multi-topics` folder, run the command below:
+To stop and remove Compose containers, networks and volumes, in a terminal, navigate to the `spring-cloud-stream-kafka-multi-topics` folder, and run the command below:
 ```bash
 docker compose down -v
 ```

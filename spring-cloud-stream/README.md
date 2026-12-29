@@ -17,7 +17,7 @@ In this example, we use the [`Spring Cloud Stream`](https://docs.spring.io/sprin
 
 - ### consumer-cloud-stream
 
-  `Spring Boot` Web Java application that listens to the messages (published by `producer-cloud-stream`) and logs it.
+  `Spring Boot` Web Java application that listens to the messages (published by `producer-cloud-stream`) and logs them.
 
 ## Running applications using Maven
 
@@ -60,13 +60,13 @@ In this example, we use the [`Spring Cloud Stream`](https://docs.spring.io/sprin
 
     | Environment Variable     | Description                                                                                  |
     |--------------------------|----------------------------------------------------------------------------------------------|
-    | `KAFKA_URL`              | Specify url(s) of the `Kafka` message broker to use. The default value is `localhost:29092`  |
+    | `KAFKA_URL`              | Specify the URL(s) of the `Kafka` message broker to use. The default value is `localhost:29092`  |
 
 - ### Starting application's Docker container
 
   > **Note**: you must have the `compose.yaml` services up and running, as explained in the main [README](https://github.com/ivangfr/spring-cloud-stream-kafka-multi-topics#start-environment)
 
-  - **producer-kafka**
+  - **producer-cloud-stream**
 
     In a terminal, run the command below to start the Docker container:
     ```bash
@@ -76,7 +76,7 @@ In this example, we use the [`Spring Cloud Stream`](https://docs.spring.io/sprin
       ivanfranchin/producer-cloud-stream:1.0.0
     ```
 
-  - **consumer-kafka**
+  - **consumer-cloud-stream**
 
     Open a new terminal and run the command below to start the Docker container:
     ```bash
@@ -90,7 +90,7 @@ In this example, we use the [`Spring Cloud Stream`](https://docs.spring.io/sprin
 
 In a terminal, submit the following POST requests to `producer-cloud-stream` and check its logs as well as the `consumer-cloud-stream` logs:
 
-> **Note**: [HTTPie](https://httpie.org/) is being used in the calls bellow
+> **Note**: [HTTPie](https://httpie.org/) is being used in the calls below
 
 - **news**
   ```bash

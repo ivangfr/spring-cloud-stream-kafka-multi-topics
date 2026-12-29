@@ -17,7 +17,7 @@ In this example, we use [`Spring for Apache Kafka`](https://docs.spring.io/sprin
 
 - ### consumer-kafka
 
-  `Spring Boot` Web Java application that listens to the messages (published by `producer-kafka`) and logs it.
+  `Spring Boot` Web Java application that listens to the messages (published by `producer-kafka`) and logs them.
 
 ## Running applications using Maven
 
@@ -60,7 +60,7 @@ In this example, we use [`Spring for Apache Kafka`](https://docs.spring.io/sprin
 
     | Environment Variable     | Description                                                                                 |
     |--------------------------|---------------------------------------------------------------------------------------------|
-    | `KAFKA_URL`              | Specify url(s) of the `Kafka` message broker to use. The default value is `localhost:29092` |
+    | `KAFKA_URL`              | Specify the URL(s) of the `Kafka` message broker to use. The default value is `localhost:29092` |
 
 - ### Starting application's Docker container
 
@@ -90,7 +90,7 @@ In this example, we use [`Spring for Apache Kafka`](https://docs.spring.io/sprin
 
 In a terminal, submit the following POST requests to `producer-kafka` and check its logs as well as the `consumer-kafka` logs:
 
-> **Note**: [HTTPie](https://httpie.org/) is being used in the calls bellow 
+> **Note**: [HTTPie](https://httpie.org/) is being used in the calls below 
 
 - **news**
   ```bash
