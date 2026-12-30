@@ -11,7 +11,7 @@
     <artifactId>spring-cloud-stream</artifactId>
     <packaging>pom</packaging>
     <name>spring-cloud-stream</name>
-    <description>Demo project for Spring Boot</description>
+    <description/>
     <url/>
     <licenses>
         <license/>

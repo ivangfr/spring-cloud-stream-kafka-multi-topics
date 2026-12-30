@@ -10,7 +10,7 @@
     </parent>
     <artifactId>consumer-kafka</artifactId>
     <name>consumer-kafka</name>
-    <description>Demo project for Spring Boot</description>
+    <description/>
     <url/>
     <licenses>
         <license/>
@@ -24,9 +24,6 @@
         <tag/>
         <url/>
     </scm>
-    <properties>
-        <awaitility.version>4.3.0</awaitility.version>
-    </properties>
     <dependencies>
         <dependency>
             <groupId>org.springframework.boot</groupId>
@@ -50,7 +47,6 @@
         <dependency>
             <groupId>org.awaitility</groupId>
             <artifactId>awaitility</artifactId>
-            <version>${awaitility.version}</version>
             <scope>test</scope>
         </dependency>
     </dependencies>

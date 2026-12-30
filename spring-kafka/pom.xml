@@ -11,7 +11,7 @@
     <artifactId>spring-kafka</artifactId>
     <packaging>pom</packaging>
     <name>spring-kafka</name>
-    <description>Demo project for Spring Boot</description>
+    <description/>
     <url/>
     <licenses>
         <license/>
