@@ -15,7 +15,7 @@ public class NewsEventListener {
   @KafkaListener(
       topics = "${spring.kafka.consumer.news-topic}",
       groupId = "${spring.kafka.consumer.news-group-id}",
-      containerFactory = "newsKafkaListenerContainerFactory")
+      properties = "spring.json.value.default.type=com.ivanfranchin.consumerkafka.news.News")
   public void news(@Payload News news, ConsumerRecordMetadata metadata) {
     log.info(
         "Received message\n---\nTOPIC: {}; PARTITION: {}; OFFSET: {};\nPAYLOAD: {}\n---",

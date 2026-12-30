@@ -17,7 +17,7 @@ In this example, we use the [`Spring Cloud Stream`](https://docs.spring.io/sprin
 
 - ### consumer-cloud-stream
 
-  `Spring Boot` Web Java application that listens to the messages (published by `producer-cloud-stream`) and logs them.
+  `Spring Boot` application that listens to the messages (published by `producer-cloud-stream`) and logs them.
 
 ## Running applications using Maven
 

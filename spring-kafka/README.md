@@ -17,7 +17,7 @@ In this example, we use [`Spring for Apache Kafka`](https://docs.spring.io/sprin
 
 - ### consumer-kafka
 
-  `Spring Boot` Web Java application that listens to the messages (published by `producer-kafka`) and logs them.
+  `Spring Boot` application that listens to the messages (published by `producer-kafka`) and logs them.
 
 ## Running applications using Maven
 

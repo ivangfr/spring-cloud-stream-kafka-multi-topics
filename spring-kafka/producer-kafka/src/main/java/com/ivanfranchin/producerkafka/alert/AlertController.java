@@ -7,7 +7,6 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
-import reactor.core.publisher.Mono;
 
 @RestController
 @RequestMapping("/api/alerts")
@@ -21,9 +20,9 @@ public class AlertController {
 
   @ResponseStatus(HttpStatus.CREATED)
   @PostMapping
-  public Mono<Alert> publish(@Valid @RequestBody CreateAlertRequest createAlertRequest) {
+  public Alert publish(@Valid @RequestBody CreateAlertRequest createAlertRequest) {
     Alert alert = createAlertRequest.toDomain();
     alertEventEmitter.send(alert);
-    return Mono.just(alert);
+    return alert;
   }
 }

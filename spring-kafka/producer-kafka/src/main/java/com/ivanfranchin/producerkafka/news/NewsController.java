@@ -7,7 +7,6 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
-import reactor.core.publisher.Mono;
 
 @RestController
 @RequestMapping("/api/news")
@@ -21,9 +20,9 @@ public class NewsController {
 
   @ResponseStatus(HttpStatus.CREATED)
   @PostMapping
-  public Mono<News> publish(@Valid @RequestBody CreateNewsRequest createNewsRequest) {
+  public News publish(@Valid @RequestBody CreateNewsRequest createNewsRequest) {
     News news = createNewsRequest.toDomain();
     newsEventEmitter.send(news);
-    return Mono.just(news);
+    return news;
   }
 }

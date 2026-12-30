@@ -15,7 +15,7 @@ public class AlertEventListener {
   @KafkaListener(
       topics = "${spring.kafka.consumer.alert-topic}",
       groupId = "${spring.kafka.consumer.alert-group-id}",
-      containerFactory = "alertKafkaListenerContainerFactory")
+      properties = "spring.json.value.default.type=com.ivanfranchin.consumerkafka.alert.Alert")
   public void alert(@Payload Alert alert, ConsumerRecordMetadata metadata) {
     log.info(
         "Received message\n---\nTOPIC: {}; PARTITION: {}; OFFSET: {};\nPAYLOAD: {}\n---",
