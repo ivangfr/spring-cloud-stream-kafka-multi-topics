@@ -13,17 +13,17 @@ import reactor.core.publisher.Mono;
 @RequestMapping("/api/alerts")
 public class AlertController {
 
-    private final AlertEventEmitter alertEventEmitter;
+  private final AlertEventEmitter alertEventEmitter;
 
-    public AlertController(AlertEventEmitter alertEventEmitter) {
-        this.alertEventEmitter = alertEventEmitter;
-    }
+  public AlertController(AlertEventEmitter alertEventEmitter) {
+    this.alertEventEmitter = alertEventEmitter;
+  }
 
-    @ResponseStatus(HttpStatus.CREATED)
-    @PostMapping
-    public Mono<Alert> publish(@Valid @RequestBody CreateAlertRequest createAlertRequest) {
-        Alert alert = Alert.from(createAlertRequest);
-        alertEventEmitter.send(alert);
-        return Mono.just(alert);
-    }
+  @ResponseStatus(HttpStatus.CREATED)
+  @PostMapping
+  public Mono<Alert> publish(@Valid @RequestBody CreateAlertRequest createAlertRequest) {
+    Alert alert = createAlertRequest.toDomain();
+    alertEventEmitter.send(alert);
+    return Mono.just(alert);
+  }
 }

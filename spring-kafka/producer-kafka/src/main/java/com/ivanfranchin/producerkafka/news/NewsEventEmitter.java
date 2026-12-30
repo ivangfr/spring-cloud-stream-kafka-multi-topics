@@ -9,19 +9,20 @@ import org.springframework.stereotype.Component;
 @Component
 public class NewsEventEmitter {
 
-    private static final Logger log = LoggerFactory.getLogger(NewsEventEmitter.class);
+  private static final Logger log = LoggerFactory.getLogger(NewsEventEmitter.class);
 
-    private final KafkaProperties kafkaProperties;
-    private final KafkaTemplate<String, Object> kafkaTemplate;
+  private final KafkaProperties kafkaProperties;
+  private final KafkaTemplate<String, Object> kafkaTemplate;
 
-    public NewsEventEmitter(KafkaProperties kafkaProperties, KafkaTemplate<String, Object> kafkaTemplate) {
-        this.kafkaProperties = kafkaProperties;
-        this.kafkaTemplate = kafkaTemplate;
-    }
+  public NewsEventEmitter(
+      KafkaProperties kafkaProperties, KafkaTemplate<String, Object> kafkaTemplate) {
+    this.kafkaProperties = kafkaProperties;
+    this.kafkaTemplate = kafkaTemplate;
+  }
 
-    public void send(News news) {
-        String kafkaTopic = kafkaProperties.getProducer().getProperties().get("news-topic");
-        log.info("Sending News '{}' to topic '{}'", news, kafkaTopic);
-        kafkaTemplate.send(kafkaTopic, news.id(), news);
-    }
+  public void send(News news) {
+    String kafkaTopic = kafkaProperties.getProducer().getProperties().get("news-topic");
+    log.info("Sending News '{}' to topic '{}'", news, kafkaTopic);
+    kafkaTemplate.send(kafkaTopic, news.id(), news);
+  }
 }

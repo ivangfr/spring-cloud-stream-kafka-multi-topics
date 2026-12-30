@@ -1,5 +1,7 @@
 package com.ivanfranchin.consumercloudstream.alert;
 
+import static org.assertj.core.api.Assertions.assertThat;
+
 import com.ivanfranchin.consumercloudstream.ConsumerCloudStreamApplication;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
@@ -13,27 +15,26 @@ import org.springframework.context.ConfigurableApplicationContext;
 import org.springframework.messaging.Message;
 import org.springframework.messaging.support.MessageBuilder;
 
-import static org.assertj.core.api.Assertions.assertThat;
-
 @ExtendWith(OutputCaptureExtension.class)
-class AlertEventListenerTest {
+class AlertEventListenerTests {
 
-    @Test
-    void testAlert(CapturedOutput output) {
-        try (ConfigurableApplicationContext context = new SpringApplicationBuilder(
+  @Test
+  void testAlert(CapturedOutput output) {
+    try (ConfigurableApplicationContext context =
+        new SpringApplicationBuilder(
                 TestChannelBinderConfiguration.getCompleteConfiguration(
-                        ConsumerCloudStreamApplication.class))
-                .web(WebApplicationType.NONE)
-                .run("--spring.jmx.enabled=false")) {
+                    ConsumerCloudStreamApplication.class))
+            .web(WebApplicationType.NONE)
+            .run("--spring.jmx.enabled=false")) {
 
-            Alert alert = new Alert("id", 1, "message");
-            Message<Alert> alertMessage = MessageBuilder.withPayload(alert).build();
+      Alert alert = new Alert("id", 1, "message");
+      Message<Alert> alertMessage = MessageBuilder.withPayload(alert).build();
 
-            InputDestination inputDestination = context.getBean(InputDestination.class);
-            inputDestination.send(alertMessage, "spring.cloud.stream.alert");
+      InputDestination inputDestination = context.getBean(InputDestination.class);
+      inputDestination.send(alertMessage, "spring.cloud.stream.alert");
 
-            assertThat(output).contains("Received message");
-            assertThat(output).contains("PAYLOAD: Alert[id=id, level=1, message=message]");
-        }
+      assertThat(output).contains("Received message");
+      assertThat(output).contains("PAYLOAD: Alert[id=id, level=1, message=message]");
     }
+  }
 }

@@ -106,18 +106,25 @@ In a terminal, submit the following POST requests to `producer-cloud-stream` and
 
 Go to the terminals where they are running and press `Ctrl+C`.
 
-## Running Test Cases
+## Running Tests
 
-In a terminal, make sure you are inside the `spring-cloud-stream-kafka-multi-topics` root folder:
+- In a terminal, make sure you are inside the `spring-cloud-stream-kafka-multi-topics` root folder.
 
-- **producer-cloud-stream**
+- Run the following commands to execute the tests for each module:
+
+  - **producer-cloud-stream**
+    ```bash
+    ./mvnw clean test --projects spring-cloud-stream/producer-cloud-stream
+    ```
+
+  - **consumer-cloud-stream**
+    ```bash
+    ./mvnw clean test --projects spring-cloud-stream/consumer-cloud-stream
+    ```
+
+- Alternatively, to run all tests at once:
   ```bash
-  ./mvnw clean test --projects spring-cloud-stream/producer-cloud-stream
-  ```
-
-- **consumer-cloud-stream**
-  ```bash
-  ./mvnw clean test --projects spring-cloud-stream/consumer-cloud-stream
+  ./mvnw clean test
   ```
 
 ## Cleanup

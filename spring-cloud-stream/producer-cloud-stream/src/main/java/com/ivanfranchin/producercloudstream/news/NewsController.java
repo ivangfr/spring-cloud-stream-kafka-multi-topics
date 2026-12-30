@@ -13,17 +13,17 @@ import reactor.core.publisher.Mono;
 @RequestMapping("/api/news")
 public class NewsController {
 
-    private final NewsEventEmitter newsEventEmitter;
+  private final NewsEventEmitter newsEventEmitter;
 
-    public NewsController(NewsEventEmitter newsEventEmitter) {
-        this.newsEventEmitter = newsEventEmitter;
-    }
+  public NewsController(NewsEventEmitter newsEventEmitter) {
+    this.newsEventEmitter = newsEventEmitter;
+  }
 
-    @ResponseStatus(HttpStatus.CREATED)
-    @PostMapping
-    public Mono<News> publish(@Valid @RequestBody CreateNewsRequest createNewsRequest) {
-        News news = News.from(createNewsRequest);
-        newsEventEmitter.send(news);
-        return Mono.just(news);
-    }
+  @ResponseStatus(HttpStatus.CREATED)
+  @PostMapping
+  public Mono<News> publish(@Valid @RequestBody CreateNewsRequest createNewsRequest) {
+    News news = createNewsRequest.toDomain();
+    newsEventEmitter.send(news);
+    return Mono.just(news);
+  }
 }

@@ -10,14 +10,18 @@ import org.springframework.stereotype.Component;
 @Component
 public class NewsEventListener {
 
-    private static final Logger log = LoggerFactory.getLogger(NewsEventListener.class);
+  private static final Logger log = LoggerFactory.getLogger(NewsEventListener.class);
 
-    @KafkaListener(
-            topics = "${spring.kafka.consumer.news-topic}",
-            groupId = "${spring.kafka.consumer.news-group-id}",
-            containerFactory = "newsKafkaListenerContainerFactory")
-    public void news(@Payload News news, ConsumerRecordMetadata metadata) {
-        log.info("Received message\n---\nTOPIC: {}; PARTITION: {}; OFFSET: {};\nPAYLOAD: {}\n---",
-                metadata.topic(), metadata.partition(), metadata.offset(), news);
-    }
+  @KafkaListener(
+      topics = "${spring.kafka.consumer.news-topic}",
+      groupId = "${spring.kafka.consumer.news-group-id}",
+      containerFactory = "newsKafkaListenerContainerFactory")
+  public void news(@Payload News news, ConsumerRecordMetadata metadata) {
+    log.info(
+        "Received message\n---\nTOPIC: {}; PARTITION: {}; OFFSET: {};\nPAYLOAD: {}\n---",
+        metadata.topic(),
+        metadata.partition(),
+        metadata.offset(),
+        news);
+  }
 }

@@ -11,23 +11,22 @@ import org.springframework.stereotype.Component;
 @Component
 public class NewsEventEmitter {
 
-    private static final Logger log = LoggerFactory.getLogger(NewsEventEmitter.class);
+  private static final Logger log = LoggerFactory.getLogger(NewsEventEmitter.class);
 
-    private final StreamBridge streamBridge;
+  private final StreamBridge streamBridge;
 
-    public NewsEventEmitter(StreamBridge streamBridge) {
-        this.streamBridge = streamBridge;
-    }
+  public NewsEventEmitter(StreamBridge streamBridge) {
+    this.streamBridge = streamBridge;
+  }
 
-    @Value("${spring.cloud.stream.bindings.news-out-0.destination}")
-    private String kafkaTopic;
+  @Value("${spring.cloud.stream.bindings.news-out-0.destination}")
+  private String kafkaTopic;
 
-    public void send(News news) {
-        log.info("Sending News '{}' to topic '{}'", news, kafkaTopic);
+  public void send(News news) {
+    log.info("Sending News '{}' to topic '{}'", news, kafkaTopic);
 
-        Message<News> message = MessageBuilder.withPayload(news)
-                .setHeader("partitionKey", news.id())
-                .build();
-        streamBridge.send("news-out-0", message);
-    }
+    Message<News> message =
+        MessageBuilder.withPayload(news).setHeader("partitionKey", news.id()).build();
+    streamBridge.send("news-out-0", message);
+  }
 }
